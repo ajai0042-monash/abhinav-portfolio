@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #fafafa;
+  --bg-elevated: #ffffff;
+  --bg-inset: #f1f1f3;
+  --fg: #131316;
+  --fg-muted: #55565f;
+  --fg-subtle: #63646c;
+  --border: #e3e3e7;
+  --border-strong: #cfd0d6;
+  --accent: #2453c9;
+  --accent-fg: #ffffff;
+  --accent-soft: #e8edfb;
+  --shadow-color: 220 20% 30%;
+}
+
+.dark {
+  --bg: #0a0a0c;
+  --bg-elevated: #131317;
+  --bg-inset: #18181d;
+  --fg: #f2f2f4;
+  --fg-muted: #a4a5ad;
+  --fg-subtle: #8a8b93;
+  --border: #232329;
+  --border-strong: #313138;
+  --accent: #5b8dff;
+  --accent-fg: #0a0a0c;
+  --accent-soft: #182238;
+  --shadow-color: 220 40% 4%;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-elevated: var(--bg-elevated);
+  --color-bg-inset: var(--bg-inset);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-fg-subtle: var(--fg-subtle);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-accent: var(--accent);
+  --color-accent-fg: var(--accent-fg);
+  --color-accent-soft: var(--accent-soft);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+* {
+  border-color: var(--color-border);
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: light;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-fg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.blueprint-grid {
+  background-image:
+    linear-gradient(to right, var(--border) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--border) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: var(--color-accent-fg);
+}
