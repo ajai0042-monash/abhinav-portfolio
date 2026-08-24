@@ -14,7 +14,10 @@ export function About() {
     <section id="about" className="mx-auto max-w-6xl px-6 py-24 md:py-32">
       <div className="grid grid-cols-1 gap-10 lg:grid-cols-[1fr_0.85fr] lg:gap-16">
         <Reveal>
-          <h2 className="text-balance max-w-xl text-3xl font-medium tracking-tight text-fg md:text-4xl">
+          <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-accent">
+            [ PROFILE ]
+          </p>
+          <h2 className="text-balance mt-2 max-w-xl font-display text-4xl font-black uppercase leading-[0.92] tracking-tight text-fg md:text-5xl">
             About
           </h2>
           <p className="text-balance mt-6 max-w-[58ch] text-base leading-relaxed text-fg-muted md:text-lg">
@@ -28,18 +31,20 @@ export function About() {
           </p>
         </Reveal>
 
-        <Reveal delay={0.1} className="flex flex-col gap-6 self-start">
-          <div className="grid grid-cols-2 gap-4">
+        <Reveal delay={0.1} className="flex flex-col gap-[2px] self-start bg-border-strong">
+          <div className="grid grid-cols-2 gap-[2px]">
             {facts.map((fact) => (
-              <div key={fact.label} className="rounded-2xl border border-border bg-bg-elevated p-5">
-                <p className="font-mono text-[11px] text-fg-subtle">{fact.label}</p>
+              <div key={fact.label} className="bg-bg-elevated p-5">
+                <p className="font-mono text-[10.5px] uppercase tracking-[0.08em] text-fg-subtle">
+                  {fact.label}
+                </p>
                 <p className="mt-2 text-sm font-medium leading-snug text-fg">{fact.value}</p>
               </div>
             ))}
           </div>
 
-          <div className="rounded-2xl border border-border bg-bg-elevated p-5">
-            <p className="flex items-center gap-2 font-mono text-[11px] text-fg-subtle">
+          <div className="bg-bg-elevated p-5">
+            <p className="flex items-center gap-2 font-mono text-[10.5px] uppercase tracking-[0.08em] text-fg-subtle">
               <GraduationCapIcon size={14} />
               Education
             </p>
@@ -52,7 +57,9 @@ export function About() {
                       {item.credential}
                     </span>
                   </span>
-                  <span className="shrink-0 font-mono text-xs text-fg-subtle">{item.period}</span>
+                  <span className="shrink-0 font-mono text-xs uppercase text-fg-subtle">
+                    {item.period}
+                  </span>
                 </li>
               ))}
             </ul>

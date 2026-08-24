@@ -1,0 +1,14 @@
+{
+  "cpp-scada-control.jpg": {
+    "alt": "SCADA control system screen showing the coal handling and plant process overview",
+    "caption": "Coal handling SCADA / control system"
+  },
+  "cpp-equipment-layout.jpg": {
+    "alt": "Mechanical equipment layout drawing of the power plant showing turbines, boilers, and auxiliary systems",
+    "caption": "Plant mechanical equipment layout"
+  },
+  "cpp-electrical-sld.jpg": {
+    "alt": "Electrical single line diagram for the captive power plant",
+    "caption": "Electrical single line diagram"
+  }
+}

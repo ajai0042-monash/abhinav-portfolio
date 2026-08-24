@@ -15,40 +15,34 @@ export default function OpengraphImage() {
           flexDirection: "column",
           justifyContent: "center",
           padding: "80px",
-          backgroundColor: "#0a0a0c",
-          backgroundImage:
-            "linear-gradient(to right, #1a1a1f 1px, transparent 1px), linear-gradient(to bottom, #1a1a1f 1px, transparent 1px)",
-          backgroundSize: "48px 48px",
+          backgroundColor: "#0a0a0a",
         }}
       >
         <div
           style={{
             display: "flex",
             alignItems: "center",
-            gap: "10px",
-            fontSize: 26,
-            color: "#8a8b93",
-            fontFamily: "monospace",
+            gap: "12px",
+            fontSize: 24,
+            color: "rgba(255,255,255,0.7)",
+            fontFamily: "sans-serif",
+            letterSpacing: "1px",
+            textTransform: "uppercase",
           }}
         >
-          <div
-            style={{
-              width: 10,
-              height: 10,
-              borderRadius: "50%",
-              backgroundColor: "#5b8dff",
-            }}
-          />
-          {profile.location} · {profile.university}
+          {profile.location} — {profile.university}
         </div>
         <div
           style={{
             display: "flex",
-            fontSize: 88,
-            fontWeight: 600,
-            color: "#f2f2f4",
-            marginTop: 24,
-            letterSpacing: "-0.03em",
+            fontSize: 92,
+            fontWeight: 700,
+            color: "#ffffff",
+            marginTop: 28,
+            letterSpacing: "0.01em",
+            textTransform: "uppercase",
+            lineHeight: 0.95,
+            fontFamily: "sans-serif",
           }}
         >
           {profile.name}
@@ -56,9 +50,12 @@ export default function OpengraphImage() {
         <div
           style={{
             display: "flex",
-            fontSize: 34,
-            color: "#a4a5ad",
-            marginTop: 16,
+            fontSize: 30,
+            color: "rgba(255,255,255,0.7)",
+            marginTop: 20,
+            fontFamily: "sans-serif",
+            textTransform: "uppercase",
+            letterSpacing: "1px",
           }}
         >
           {profile.role}

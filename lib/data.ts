@@ -18,8 +18,7 @@ export const profile = {
   summary:
     "Fourth-year Mechanical Engineering student at Monash University with industry experience across PET manufacturing, polyester production, and power generation operations. My interest sits in product development and mechanical design specifically, where CAD, engineering analysis, and hands-on prototyping meet.",
   heroStat: {
-    value: "285 T/day",
-    label: "PET plant capacity catalogued end to end, intake to bagging",
+
   },
 } as const;
 
@@ -29,10 +28,15 @@ export type Capability = {
 };
 
 export const capabilities: Capability[] = [
-  { value: "4", label: "Engineering projects, from CAD through to physical build" },
   { value: "8,000+", label: "Quality measurements analysed across 10 product grades" },
+  { value: "500+", label: "Hours spent in CAD" },
+  { value: "400+", label: "Machining hours on 3D printers and CNC mills" },
   { value: "50+", label: "Failure modes mapped in a predictive maintenance framework" },
-  { value: "SF 1634", label: "Baseplate FEA safety factor, well past the required margin" },
+  { value: "30+", label: "Parts designed, modelled, and manufactured" },
+  { value: "20+", label: "FEA and CFD simulation runs" },
+  { value: "5+", label: "Engineering projects — CAD concept through to physical, tested hardware" },
+  { value: "2", label: "Industrial internships completed" },
+  { value: "1", label: "Ongoing Research Project" },
 ];
 
 export type ExperienceItem = {
@@ -97,124 +101,73 @@ export const experience: ExperienceItem[] = [
   },
 ];
 
-export type ProjectImage = {
-  src: string;
-  alt: string;
-  caption: string;
-};
-
+// Gallery images are NOT stored here. Each project's photos live in
+// `public/projects/<slug>/` and are loaded at build time by `lib/project-images.ts` — drop a
+// new file in that folder and it shows up with no code changes. See `public/projects/README.md`.
 export type ProjectItem = {
+  slug: string;
   title: string;
   context: string;
   period: string;
   summary: string;
   bullets: string[];
-  images: ProjectImage[];
   tags: string[];
+  /** Exact skill names (must match a `skills` entry in `skillGroups` below) genuinely used on
+   *  this project, for the skill ↔ project explorer. Only include a skill here when the
+   *  project's own bullets/report clearly evidence it — leave it out rather than guess. */
+  skills: string[];
 };
 
 export const projects: ProjectItem[] = [
   {
+    slug: "ball-collection-robot",
     title: "Autonomous Ball Collection Robot",
     context: "Monash Warman Design & Build Competition",
     period: "2026",
     summary:
       "A competition robot built to navigate a course, collect balls, and deposit them autonomously, from Arduino control logic through CAD design and physical assembly.",
     bullets: [
-      "Programmed all Arduino-based motor control logic, including per-wheel speed calibration to keep the drivetrain moving straight.",
+      "Programmed all Arduino-based motor control logic, including per-wheel speed calibration to ensure straight-line movement.",
       "Modelled and manufactured the rack components for a dual rack-and-pinion ball collection mechanism, including the laser-cut plywood scoop panels.",
-      "Ran full system integration, wiring and validating every electrical subsystem, motors, relays, and the Arduino control board, across the chassis.",
-    ],
-    images: [
-      {
-        src: "/projects/warman-robot-built.jpg",
-        alt: "The completed Warman robot on a workbench, with orange rack-and-pinion collectors and a lift mechanism",
-        caption: "The finished robot, built and wired end to end",
-      },
-      {
-        src: "/projects/warman-phase1-start-zone.jpg",
-        alt: "Isometric CAD view of the robot chassis in the start zone, facing the ball grid",
-        caption: "Phase 1 — start zone CAD",
-      },
-      {
-        src: "/projects/warman-phase6-end-zone.jpg",
-        alt: "Side profile CAD view of the robot with its lift mechanism approaching the ball pile",
-        caption: "Phase 6 — end zone approach CAD",
-      },
-      {
-        src: "/projects/warman-right-scoop-drawing.jpg",
-        alt: "Detailed engineering drawing of the right scoop bracket, dimensioned in millimetres with a Detail A callout",
-        caption: "Detail drawing — right scoop bracket (steel, AS1100)",
-      },
+      "Full system integration by connecting and validating all electrical subsystems, including motors, relays, and wiring across the chassis.",
     ],
     tags: ["Arduino", "CAD", "Rack & Pinion", "Systems Integration"],
+    skills: ["Arduino IDE"],
   },
   {
+    slug: "captive-power-plant",
     title: "Captive Power Plant Operations Analysis",
     context: "Indo-Rama Synthetics Tbk · Engineering Internship",
     period: "Jan – Feb 2025",
     summary:
       "A plant-wide study of a coal-fired captive power plant, covering fuel handling through steam generation, turbines, and control systems, delivered as a 100+ page technical report with a predictive maintenance framework.",
     bullets: [
-      "Mapped the coal handling and SCADA control system alongside 8+ other subsystems, from fuel intake to turbine output.",
-      "Condition-monitored 10+ critical mechanical systems, bearings, turbines, lubrication, and cooling, using vibration analysis, thermography, and oil diagnostics.",
-      "Built a predictive maintenance framework from reliability engineering principles, identifying 50+ failure modes and downtime-reducing strategies.",
+      "Analysed operations of a coal power plant, covering fuel handling, steam generation, turbines, control systems, and 8+ other complex subsystems.",
+      "Produced a 100+ page technical report integrating process analysis, equipment specifications, safety systems, and maintenance recommendations.",
+      "Conducted condition monitoring analysis of 10+ critical mechanical systems, including bearings, turbines, lubrication, and cooling, using vibration analysis, thermography, and oil diagnostics.",
+      "Analysed equipment health indicators and monitoring methodologies, and recommended 15+ targeted strategies to track equipment data, enhance reliability, extend lifespan, and improve efficiency and safety.",
+      "Created a predictive maintenance framework using applied reliability engineering principles to identify 50+ failure modes and develop predictive maintenance strategies for critical plant assets, and minimizing unplanned downtime.",
     ],
-    images: [
-      {
-        src: "/projects/cpp-scada-control.jpg",
-        alt: "SCADA control system screen showing the coal handling and plant process overview",
-        caption: "Coal handling SCADA / control system",
-      },
-      {
-        src: "/projects/cpp-equipment-layout.jpg",
-        alt: "Mechanical equipment layout drawing of the power plant showing turbines, boilers, and auxiliary systems",
-        caption: "Plant mechanical equipment layout",
-      },
-      {
-        src: "/projects/cpp-electrical-sld.jpg",
-        alt: "Electrical single line diagram for the captive power plant",
-        caption: "Electrical single line diagram",
-      },
-    ],
-    tags: ["Condition Monitoring", "Reliability Engineering", "SCADA", "Technical Reporting"],
+    tags: ["Condition Monitoring", "Reliability Engineering", "Control Systems", "Technical Reporting"],
+    skills: ["Engineering Documentation"],
   },
   {
+    slug: "pet-manufacturing-plant",
     title: "PET Manufacturing Plant Study",
     context: "Indo-Rama Synthetics Tbk · Engineering Internship",
     period: "Jun – Jul 2026",
     summary:
       "An end-to-end equipment and quality audit of a 285 T/day continuous PET manufacturing plant, from raw material intake through to finished product bagging.",
     bullets: [
-      "Catalogued design conditions, materials, and operating parameters for 25+ vessels and rotating equipment items across the plant.",
-      "Analysed 18 months of production quality data, 8,000+ measurements across 10 product grades, to flag chip crystallinity and doublet trends running above target.",
-      "Ran mass balance and heat transfer calculations on live plant data to quantify recovery rates, reactor residence times, and treatment efficiency.",
-    ],
-    images: [
-      {
-        src: "/projects/pet-quality-dashboard.jpg",
-        alt: "Quality dashboard showing eight charts of PET chip production metrics over a production campaign",
-        caption: "Production quality dashboard, tracked across 8 metrics",
-      },
-      {
-        src: "/projects/pet-ufpp-reactor.jpg",
-        alt: "Photo of an Under-Finisher Pre-Polymerisation reactor vessel on the plant floor",
-        caption: "UFPP reactor",
-      },
-      {
-        src: "/projects/pet-finisher-reactor.jpg",
-        alt: "Photo of the finisher reactor vessel in the PET production line",
-        caption: "Finisher reactor",
-      },
-      {
-        src: "/projects/pet-esterification-hx.jpg",
-        alt: "Photo of the esterification stage heat exchanger",
-        caption: "Esterification heat exchanger",
-      },
+      "Catalogued mechanical equipment across a 285 T/day continuous PET manufacturing plant, recording design conditions, materials, and operating parameters for 25+ vessels and rotating equipment items from raw material intake through to finished product bagging.",
+      "Analysed 18 months of production quality data (8,000+ measurements) across 10 product grades, finding that chip crystallinity, oblong and doublet consistently ran above the target range across all production campaigns.",
+      "Performed mass balance and heat transfer calculations on live plant data, quantifying raw material recovery rates, reactor residence times, and wastewater treatment efficiency across multiple process units.",
     ],
     tags: ["Process Engineering", "Quality Data Analysis", "Mass & Heat Balance"],
+    skills: ["Engineering Documentation"],
   },
   {
+    slug: "plastic-bottle-shredder",
     title: "Plastic Bottle Shredder",
     context: "MEC3416 Machine Design · Team of 6",
     period: "2025",
@@ -225,29 +178,8 @@ export const projects: ProjectItem[] = [
       "Ran finite element analysis on the baseplate under full load to confirm stresses stayed well within the yield strength of the material.",
       "Delivered a full cost analysis for the redesign, landing at $397 per unit against the $500 target.",
     ],
-    images: [
-      {
-        src: "/projects/shredder-final-cad.jpg",
-        alt: "Preliminary CAD render of the hand-cranked plastic shredder design",
-        caption: "Preliminary hand-crank shredder CAD",
-      },
-      {
-        src: "/projects/shredder-exploded-annotated.jpg",
-        alt: "Hand-annotated exploded CAD view of the shredder blades, gears, bearings, and hand crank",
-        caption: "Exploded assembly, blades / gears / bearings",
-      },
-      {
-        src: "/projects/shredder-sieve-cad.jpg",
-        alt: "CAD views of the shredder sieve and grater component that filters shredded plastic",
-        caption: "Sieve / grater CAD",
-      },
-      {
-        src: "/projects/shredder-fea-baseplate.jpg",
-        alt: "Finite element analysis contour plots of the baseplate showing von Mises stress and displacement",
-        caption: "Baseplate FEA, stress & displacement",
-      },
-    ],
     tags: ["Machine Design", "FEA", "SolidWorks", "Cost Analysis"],
+    skills: ["SolidWorks", "Finite Element Analysis"],
   },
 ];
 
@@ -303,9 +235,9 @@ export const education: EducationItem[] = [
 ];
 
 export const navLinks = [
-  { href: "#projects", label: "Projects" },
-  { href: "#experience", label: "Experience" },
-  { href: "#skills", label: "Skills" },
-  { href: "#about", label: "About" },
-  { href: "#contact", label: "Contact" },
+  { href: "/projects", label: "Projects" },
+  { href: "/experience", label: "Experience" },
+  { href: "/skills", label: "Skills" },
+  { href: "/about", label: "About" },
+  { href: "/contact", label: "Contact" },
 ] as const;

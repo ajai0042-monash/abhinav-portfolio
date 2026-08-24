@@ -1,0 +1,18 @@
+{
+  "shredder-final-cad.jpg": {
+    "alt": "Preliminary CAD render of the hand-cranked plastic shredder design",
+    "caption": "Preliminary hand-crank shredder CAD"
+  },
+  "shredder-exploded-annotated.jpg": {
+    "alt": "Hand-annotated exploded CAD view of the shredder blades, gears, bearings, and hand crank",
+    "caption": "Exploded assembly, blades / gears / bearings"
+  },
+  "shredder-sieve-cad.jpg": {
+    "alt": "CAD views of the shredder sieve and grater component that filters shredded plastic",
+    "caption": "Sieve / grater CAD"
+  },
+  "shredder-fea-baseplate.jpg": {
+    "alt": "Finite element analysis contour plots of the baseplate showing von Mises stress and displacement",
+    "caption": "Baseplate FEA, stress & displacement"
+  }
+}

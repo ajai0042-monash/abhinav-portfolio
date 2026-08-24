@@ -1,0 +1,18 @@
+{
+  "pet-quality-dashboard.jpg": {
+    "alt": "Quality dashboard showing eight charts of PET chip production metrics over a production campaign",
+    "caption": "Production quality dashboard, tracked across 8 metrics"
+  },
+  "pet-ufpp-reactor.jpg": {
+    "alt": "Labelled schematic diagram of the Under-Finisher Pre-Polymerisation (UFPP) reactor, showing reaction zones, trays, and steam spaces",
+    "caption": "UFPP reactor — schematic (from report)"
+  },
+  "pet-finisher-reactor.jpg": {
+    "alt": "Photo of the finisher reactor vessel in the PET production line",
+    "caption": "Finisher reactor"
+  },
+  "pet-esterification-hx.jpg": {
+    "alt": "Photo of the esterification stage heat exchanger",
+    "caption": "Esterification heat exchanger"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "warman-robot-built.jpg": {
+    "alt": "The completed Warman robot on a workbench, with orange rack-and-pinion collectors and a lift mechanism",
+    "caption": "The finished robot, built and wired end to end"
+  },
+  "warman-phase1-start-zone.jpg": {
+    "alt": "Isometric CAD view of the robot chassis in the start zone, facing the ball grid",
+    "caption": "Phase 1 — start zone CAD"
+  },
+  "warman-phase6-end-zone.jpg": {
+    "alt": "Side profile CAD view of the robot with its lift mechanism approaching the ball pile",
+    "caption": "Phase 6 — end zone approach CAD"
+  },
+  "warman-right-scoop-drawing.jpg": {
+    "alt": "Detailed engineering drawing of the right scoop bracket, dimensioned in millimetres with a Detail A callout",
+    "caption": "Detail drawing — right scoop bracket (steel, AS1100)"
+  }
+}
