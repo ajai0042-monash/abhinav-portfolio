@@ -17,9 +17,7 @@ export const profile = {
     "I take mechanical systems from concept through CAD, analysis, and physical validation.",
   summary:
     "Fourth-year Mechanical Engineering student at Monash University with industry experience across PET manufacturing, polyester production, and power generation operations. My interest sits in product development and mechanical design specifically, where CAD, engineering analysis, and hands-on prototyping meet.",
-  heroStat: {
-
-  },
+  
 } as const;
 
 export type Capability = {
