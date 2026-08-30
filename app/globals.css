@@ -3,51 +3,62 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /* ============================================================================
-   MISSION SYSTEMS — a token system adapted from an aerospace-marketing design
-   reference (VoltAgent/awesome-design-md's "SpaceX-inspired" analysis), not a
-   literal copy of any real company's brand: no trademarked signature devices,
-   no brand name in the UI, no claim of affiliation. What's kept is the
-   underlying design language — pure black/white canvas, zero accent color,
-   full-bleed photography as the only depth medium, uppercase condensed
-   display type with wide tracking, ghost-outlined pill buttons, zero shadows.
+   COCKPIT/CAD — a dark mechanical-engineering-instrumentation token system:
+   deep navy-black cockpit panels, an electric-blue signal color, a blueprint
+   grid underlay, hard edges everywhere except angular chamfered buttons, and
+   HUD-style corner brackets on framed panels. Light mode is the same language
+   read as physical blueprint paper (pale cyan-white ground, navy ink,
+   reversed grid) rather than a plain inverted palette, so both modes stay
+   inside the same "drafting/instrumentation" idea instead of one being an
+   afterthought.
 
-   Two deviations from the source system, both intentional and documented:
-   1. The reference uses one type family throughout (display + body). This
-      site carries substantial reading content (case-study bullets, resume
-      text), so body copy uses Archivo (already in the project) instead of
-      condensed Oswald at paragraph lengths — condensed type gets fatiguing
-      past a few lines. Oswald stays exclusive to display/nav/button/eyebrow
-      chrome, where the reference's "uppercase, tight, wide-tracked" signature
-      actually lives.
-   2. The reference's "no accent color" rule is honored literally: selection
-      and active states use color inversion (fg/bg swap), not a tinted color.
+   Two deliberate accent splits, both driven by contrast math, not taste:
+   1. `--accent` stays the same electric blue (#00B4FF) in both modes and is
+      used for fills, glows, grid lines, and borders — it never has to carry
+      body text, so it doesn't need to be contrast-safe on its own.
+   2. `--accent-text` is the text/link-safe variant. In dark mode that's the
+      same blue (8.4:1 on #080C14). On the pale light-mode ground, full-
+      brightness blue only clears ~3.5:1, so `--accent-text` deepens to
+      #0B5FA5 (5.9:1) there — same hue family, safe as running text.
    ========================================================================= */
 :root {
-  --bg: #ffffff;
+  --bg: #eaf2fa;
   --bg-elevated: #ffffff;
-  --bg-inset: #f2f2f5;
-  --fg: #0a0a0a;
-  --fg-muted: #4a4a4f;
-  --fg-subtle: #6f6f76;
-  --border: #e2e2e6;
-  --border-strong: #0a0a0a;
-  --accent: #0a0a0a;
-  --accent-fg: #ffffff;
-  --accent-soft: #f2f2f5;
+  --bg-inset: #dceaf6;
+  --fg: #0b1e33;
+  --fg-muted: #3d5871;
+  --fg-subtle: #6b8299;
+  --border: #b9d2e8;
+  --border-strong: #0b1e33;
+  --accent: #00b4ff;
+  --accent-text: #0b5fa5;
+  --on-accent: #0b1e33;
+  --accent-warn: #b5760a;
+  --destructive: #d6293a;
+  --on-destructive: #ffffff;
+  --grid-line: rgba(11, 61, 145, 0.08);
+  --terminal-bg: #080c14;
+  --terminal-fg: #e8f1fa;
 }
 
 .dark {
-  --bg: #0a0a0a;
-  --bg-elevated: #0a0a0a;
-  --bg-inset: #131315;
-  --fg: #ffffff;
-  --fg-muted: #b3b3ba;
-  --fg-subtle: #86868f;
-  --border: #2c2c31;
-  --border-strong: #ffffff;
-  --accent: #ffffff;
-  --accent-fg: #0a0a0a;
-  --accent-soft: #131315;
+  --bg: #080c14;
+  --bg-elevated: #0d131e;
+  --bg-inset: #0a0f18;
+  --fg: #e8f1fa;
+  --fg-muted: #8ca3b8;
+  --fg-subtle: #5a7086;
+  --border: #1c2c3d;
+  --border-strong: #e8f1fa;
+  --accent: #00b4ff;
+  --accent-text: #00b4ff;
+  --on-accent: #04101c;
+  --accent-warn: #ffb020;
+  --destructive: #ff4757;
+  --on-destructive: #04101c;
+  --grid-line: rgba(0, 180, 255, 0.06);
+  --terminal-bg: #080c14;
+  --terminal-fg: #e8f1fa;
 }
 
 @theme inline {
@@ -60,11 +71,16 @@
   --color-border: var(--border);
   --color-border-strong: var(--border-strong);
   --color-accent: var(--accent);
-  --color-accent-fg: var(--accent-fg);
-  --color-accent-soft: var(--accent-soft);
-  --font-sans: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Oswald", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", monospace;
+  --color-accent-text: var(--accent-text);
+  --color-on-accent: var(--on-accent);
+  --color-accent-warn: var(--accent-warn);
+  --color-destructive: var(--destructive);
+  --color-on-destructive: var(--on-destructive);
+  --color-terminal-bg: var(--terminal-bg);
+  --color-terminal-fg: var(--terminal-fg);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-rajdhani), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-share-tech-mono), ui-monospace, "SFMono-Regular", monospace;
 }
 
 * {
@@ -80,8 +96,15 @@ html.dark {
   color-scheme: dark;
 }
 
+/* Blueprint grid lives on body's own background, not a positioned overlay — it paints
+   behind all content by definition, with no z-index/stacking-context bookkeeping needed
+   even under Framer Motion's transform-driven page transitions. */
 body {
-  background: var(--color-bg);
+  background-color: var(--color-bg);
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 48px 48px;
   color: var(--color-fg);
 }
 
@@ -104,39 +127,136 @@ body {
 }
 
 ::selection {
-  background: var(--color-fg);
-  color: var(--color-bg);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
 }
 
-/* Display type: uppercase, condensed, tight vertical leading, wide positive
-   tracking — the signature typographic move of this system. Apply alongside
-   font-display + uppercase in components; this class only carries the
-   leading/tracking rhythm that Tailwind's defaults don't cover well. */
+/* Display type rhythm: tight leading + slight positive tracking for Rajdhani's
+   condensed, technical character at heading sizes. */
 .display-tight {
-  line-height: 0.95;
+  line-height: 0.98;
   letter-spacing: 0.01em;
 }
 
-/* Ghost-outlined pill button — the ONLY button shape in this system. No
-   fills, no shadows, no accent color: a 1.5px border in the current text
-   color and a background wash on hover. Radius is intentionally the single
-   place this system uses rounding at all (see shape-consistency comment
-   below); every other surface stays edge-to-edge square. */
+/* The single button shape in this system: angular chamfered corners (top-left +
+   bottom-right cut) instead of rounding — clip-path, not border-radius. Border and
+   hover-fill both key off currentColor, same mechanism as before, so callers just set
+   a text color and get a matching outline + glow for free. */
 .btn-ghost {
-  border-radius: 9999px;
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
   border: 1.5px solid currentColor;
-  transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+  transition:
+    background-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.15s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .btn-ghost:hover {
-  background-color: color-mix(in srgb, currentColor 10%, transparent);
+  background-color: color-mix(in srgb, currentColor 14%, transparent);
+  box-shadow: 0 0 18px 0 color-mix(in srgb, currentColor 38%, transparent);
 }
 
 .btn-ghost:active {
   transform: scale(0.97);
 }
 
-/* Shape-consistency lock: 9999px (pill) is reserved for interactive CTAs
-   only (.btn-ghost, the gate's enter control, filter chips). Every other
-   surface in this system — images, panels, nav, cards — stays at 0 radius.
-   Photography is meant to bleed edge-to-edge, not sit in a rounded frame. */
+/* Same chamfer, no border/hover-fill — for solid accent-filled CTAs. */
+.clip-chamfer {
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+}
+
+/* HUD corner brackets: a two-corner frame (top-left + bottom-right) rather than four
+   pseudo-elements, applied to key instrumentation panels — hero content, stat strips,
+   contact/about panels, project cards. Sets its own `position: relative`, so it's safe
+   to drop onto an element that isn't already positioned. */
+.hud-corners {
+  position: relative;
+}
+
+.hud-corners::before,
+.hud-corners::after {
+  content: "";
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  pointer-events: none;
+  border-color: var(--color-accent);
+  border-style: solid;
+  border-width: 0;
+}
+
+.hud-corners::before {
+  top: -1.5px;
+  left: -1.5px;
+  border-top-width: 2px;
+  border-left-width: 2px;
+}
+
+.hud-corners::after {
+  bottom: -1.5px;
+  right: -1.5px;
+  border-bottom-width: 2px;
+  border-right-width: 2px;
+}
+
+/* Hero scanning line — a horizontal glow bar sweeping the panel, frozen under
+   reduced-motion instead of looping. */
+@keyframes scanline {
+  0% {
+    transform: translateY(0%);
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  92% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+}
+
+.scanline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--color-accent), transparent);
+  box-shadow: 0 0 14px 2px var(--color-accent);
+  animation: scanline 5s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scanline {
+    animation: none;
+    opacity: 0.35;
+    top: 50%;
+  }
+}
+
+/* Slow gear rotation — purely decorative (aria-hidden at the call site), frozen under
+   reduced-motion per the auto-rotating-content guideline rather than paused/resumable. */
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.gear-spin {
+  animation: spin-slow 16s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gear-spin {
+    animation: none;
+  }
+}
+
+/* Tabular data readouts (stats, counters, coordinates) — Share Tech Mono numerals
+   should never reflow as digits change. */
+.data-readout {
+  font-variant-numeric: tabular-nums;
+}

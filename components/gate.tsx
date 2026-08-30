@@ -79,23 +79,32 @@ export function Gate() {
           initial={false}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0, transition: { duration: reduce ? 0 : 0.4, delay: reduce ? 0 : 0.15 } }}
-          className="fixed inset-0 z-[200] flex items-center justify-center bg-bg"
+          className="fixed inset-0 z-[200] flex items-center justify-center bg-terminal-bg"
         >
+          <div
+            aria-hidden
+            className="absolute inset-0"
+            style={{
+              backgroundImage:
+                "linear-gradient(rgba(0,180,255,0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(0,180,255,0.08) 1px, transparent 1px)",
+              backgroundSize: "48px 48px",
+            }}
+          />
           <motion.div
             aria-hidden
             initial={{ scaleY: 1 }}
             animate={exiting ? { scaleY: 0 } : { scaleY: 1 }}
             transition={{ duration: reduce ? 0 : 0.5, ease: [0.76, 0, 0.24, 1] }}
             style={{ transformOrigin: "top" }}
-            className="absolute inset-0 bg-fg"
+            className="absolute inset-0 bg-terminal-bg"
           />
 
           <motion.div
             animate={exiting ? { opacity: 0 } : { opacity: 1 }}
             transition={{ duration: reduce ? 0 : 0.2 }}
-            className="relative z-10 flex w-full max-w-lg flex-col items-center px-6 text-center"
+            className="hud-corners relative z-10 flex w-full max-w-lg flex-col items-center px-6 text-center"
           >
-            <div className="w-full text-left font-mono text-[11px] uppercase tracking-[0.14em] text-bg/60 sm:text-xs">
+            <div className="w-full text-left font-mono text-[11px] uppercase tracking-[0.14em] text-accent sm:text-xs">
               {BOOT_LINES.map((line, i) => (
                 <p
                   key={line}
@@ -107,10 +116,10 @@ export function Gate() {
               ))}
             </div>
 
-            <h1 className="display-tight mt-8 font-display text-4xl uppercase text-bg sm:text-5xl">
+            <h1 className="display-tight mt-8 font-display text-4xl uppercase text-terminal-fg sm:text-5xl">
               {profile.name}
             </h1>
-            <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.14em] text-bg/60">
+            <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.14em] text-terminal-fg/60">
               {`// ${profile.role}`}
             </p>
 
@@ -122,7 +131,7 @@ export function Gate() {
                 opacity: shownCount >= BOOT_LINES.length ? 1 : 0,
                 pointerEvents: shownCount >= BOOT_LINES.length ? "auto" : "none",
               }}
-              className="btn-ghost mt-10 inline-flex items-center gap-3 px-8 py-3 font-display text-sm uppercase tracking-[0.1em] text-bg transition-opacity duration-300"
+              className="btn-ghost mt-10 inline-flex items-center gap-3 px-8 py-3 font-display text-sm uppercase tracking-[0.1em] text-accent transition-opacity duration-300"
             >
               Enter Site
             </button>

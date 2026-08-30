@@ -12,8 +12,8 @@ export function PageHeader({
 }) {
   return (
     <Reveal>
-      <p className="font-display text-[11px] uppercase tracking-[0.18em] text-fg-subtle">
-        {eyebrow}
+      <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-accent">
+        {`// ${eyebrow}`}
       </p>
       <h1 className="display-tight text-balance mt-2 max-w-2xl font-display text-4xl font-semibold uppercase text-fg md:text-6xl">
         {title}

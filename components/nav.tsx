@@ -32,7 +32,7 @@ export function Nav() {
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
         <Link
           href="/"
-          className="flex h-9 w-9 items-center justify-center rounded-full border border-border-strong font-display text-xs font-medium uppercase tracking-[0.04em] text-fg transition-colors hover:bg-fg hover:text-bg"
+          className="clip-chamfer flex h-9 w-9 items-center justify-center border-[1.5px] border-accent font-display text-xs font-semibold uppercase tracking-[0.04em] text-accent-text transition-colors hover:bg-accent hover:text-on-accent"
         >
           {initials}
         </Link>
@@ -49,7 +49,7 @@ export function Nav() {
                 {active && (
                   <motion.span
                     layoutId="nav-active"
-                    className="absolute inset-x-3 -bottom-[1px] h-[1.5px] bg-fg"
+                    className="absolute inset-x-3 -bottom-[1px] h-[1.5px] bg-accent shadow-[0_0_8px_0_var(--color-accent)]"
                     transition={{ type: "spring", stiffness: 380, damping: 32 }}
                   />
                 )}
@@ -63,7 +63,7 @@ export function Nav() {
           <ThemeToggle />
           <Link
             href="/contact"
-            className="btn-ghost hidden px-5 py-2 font-display text-sm uppercase tracking-[0.04em] text-fg sm:inline-flex"
+            className="btn-ghost hidden px-5 py-2 font-display text-sm uppercase tracking-[0.04em] text-accent-text sm:inline-flex"
           >
             Get in touch
           </Link>
@@ -72,7 +72,7 @@ export function Nav() {
             onClick={() => setMenuOpen((v) => !v)}
             aria-label={menuOpen ? "Close menu" : "Open menu"}
             aria-expanded={menuOpen}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-border-strong text-fg lg:hidden"
+            className="clip-chamfer inline-flex h-9 w-9 items-center justify-center border-[1.5px] border-accent text-accent-text lg:hidden"
           >
             {menuOpen ? <XIcon size={17} /> : <ListIcon size={17} />}
           </button>
@@ -102,7 +102,7 @@ export function Nav() {
               <Link
                 href="/contact"
                 onClick={() => setMenuOpen(false)}
-                className="btn-ghost mt-3 px-4 py-3 text-center font-display text-sm uppercase tracking-[0.04em] text-fg"
+                className="btn-ghost mt-3 px-4 py-3 text-center font-display text-sm uppercase tracking-[0.04em] text-accent-text"
               >
                 Get in touch
               </Link>

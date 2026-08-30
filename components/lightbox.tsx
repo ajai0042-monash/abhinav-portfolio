@@ -47,10 +47,10 @@ export function Lightbox({ images, index, onClose, onNavigate }: LightboxProps) 
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.18 }}
-          className="fixed inset-0 z-[100] flex flex-col bg-[#0a0a0a]/96 p-4 md:p-10"
+          className="fixed inset-0 z-[100] flex flex-col bg-terminal-bg/96 p-4 md:p-10"
           onClick={onClose}
         >
-          <div className="flex items-center justify-between font-display text-[11px] uppercase tracking-[0.18em] text-[#eaeaea]">
+          <div className="data-readout flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.18em] text-terminal-fg">
             <span>
               {String(index! + 1).padStart(2, "0")} / {String(images.length).padStart(2, "0")}
             </span>
@@ -58,7 +58,7 @@ export function Lightbox({ images, index, onClose, onNavigate }: LightboxProps) 
               type="button"
               onClick={onClose}
               aria-label="Close image"
-              className="flex h-9 w-9 items-center justify-center border border-[#eaeaea]/40 text-[#eaeaea] transition-colors hover:border-[#eaeaea] hover:bg-[#eaeaea]/10"
+              className="clip-chamfer flex h-9 w-9 items-center justify-center border border-accent/40 text-terminal-fg transition-colors hover:border-accent hover:bg-accent/10"
             >
               <XIcon size={16} weight="bold" />
             </button>
@@ -73,7 +73,7 @@ export function Lightbox({ images, index, onClose, onNavigate }: LightboxProps) 
                   event.stopPropagation();
                   onNavigate((index! - 1 + images.length) % images.length);
                 }}
-                className="absolute left-0 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center border border-[#eaeaea]/40 text-[#eaeaea] transition-colors hover:border-[#eaeaea] hover:bg-[#eaeaea]/10 md:left-4"
+                className="clip-chamfer absolute left-0 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center border border-accent/40 text-terminal-fg transition-colors hover:border-accent hover:bg-accent/10 md:left-4"
               >
                 <CaretLeftIcon size={18} weight="bold" />
               </button>
@@ -93,7 +93,7 @@ export function Lightbox({ images, index, onClose, onNavigate }: LightboxProps) 
                 alt={active.alt}
                 width={active.width}
                 height={active.height}
-                className="max-h-[76vh] w-auto border border-[#eaeaea]/20 object-contain"
+                className="max-h-[76vh] w-auto border border-accent/20 object-contain"
               />
             </motion.div>
 
@@ -105,7 +105,7 @@ export function Lightbox({ images, index, onClose, onNavigate }: LightboxProps) 
                   event.stopPropagation();
                   onNavigate((index! + 1) % images.length);
                 }}
-                className="absolute right-0 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center border border-[#eaeaea]/40 text-[#eaeaea] transition-colors hover:border-[#eaeaea] hover:bg-[#eaeaea]/10 md:right-4"
+                className="clip-chamfer absolute right-0 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center border border-accent/40 text-terminal-fg transition-colors hover:border-accent hover:bg-accent/10 md:right-4"
               >
                 <CaretRightIcon size={18} weight="bold" />
               </button>
@@ -114,7 +114,7 @@ export function Lightbox({ images, index, onClose, onNavigate }: LightboxProps) 
 
           <p
             onClick={(event) => event.stopPropagation()}
-            className="mx-auto max-w-2xl text-center font-display text-[11px] uppercase tracking-[0.14em] text-[#eaeaea]/70"
+            className="mx-auto max-w-2xl text-center font-mono text-[11px] uppercase tracking-[0.14em] text-terminal-fg/70"
           >
             {active.caption}
           </p>

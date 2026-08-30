@@ -1,12 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import "@fontsource-variable/archivo/wght.css";
-import "@fontsource/oswald/400.css";
-import "@fontsource/oswald/500.css";
-import "@fontsource/oswald/600.css";
-import "@fontsource/oswald/700.css";
-import "@fontsource/jetbrains-mono/400.css";
-import "@fontsource/jetbrains-mono/500.css";
-import "@fontsource/jetbrains-mono/700.css";
+import { inter, rajdhani, shareTechMono } from "@/app/fonts";
 import { ThemeProvider } from "@/components/theme-provider";
 import { GateLoader } from "@/components/gate-loader";
 import { Nav } from "@/components/nav";
@@ -44,14 +37,18 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#0a0a0a" },
+    { media: "(prefers-color-scheme: light)", color: "#eaf2fa" },
+    { media: "(prefers-color-scheme: dark)", color: "#080c14" },
   ],
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" suppressHydrationWarning className="h-full antialiased">
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`h-full antialiased ${rajdhani.variable} ${shareTechMono.variable} ${inter.variable}`}
+    >
       <body className="min-h-full flex flex-col bg-bg text-fg font-sans">
         <ThemeProvider>
           <GateLoader />

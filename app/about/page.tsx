@@ -30,11 +30,11 @@ export default function AboutPage() {
           </p>
         </PageHeader>
 
-        <Reveal delay={0.1} className="flex flex-col gap-[2px] self-start bg-border">
+        <Reveal delay={0.1} className="hud-corners flex flex-col gap-[2px] self-start bg-border">
           <div className="grid grid-cols-2 gap-[2px]">
             {facts.map((fact) => (
               <div key={fact.label} className="bg-bg-elevated p-5">
-                <p className="font-display text-[10.5px] uppercase tracking-[0.08em] text-fg-subtle">
+                <p className="font-mono text-[10.5px] uppercase tracking-[0.08em] text-accent">
                   {fact.label}
                 </p>
                 <p className="mt-2 text-sm font-medium leading-snug text-fg">{fact.value}</p>
@@ -43,7 +43,7 @@ export default function AboutPage() {
           </div>
 
           <div className="bg-bg-elevated p-5">
-            <p className="flex items-center gap-2 font-display text-[10.5px] uppercase tracking-[0.08em] text-fg-subtle">
+            <p className="flex items-center gap-2 font-mono text-[10.5px] uppercase tracking-[0.08em] text-accent">
               <GraduationCapIcon size={14} />
               Education
             </p>
@@ -56,7 +56,7 @@ export default function AboutPage() {
                       {item.credential}
                     </span>
                   </span>
-                  <span className="shrink-0 font-display text-xs uppercase text-fg-subtle">
+                  <span className="shrink-0 font-mono text-xs uppercase text-fg-subtle">
                     {item.period}
                   </span>
                 </li>

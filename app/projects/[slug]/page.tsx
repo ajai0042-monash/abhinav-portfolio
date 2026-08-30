@@ -44,7 +44,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
       <Reveal>
         <Link
           href="/projects"
-          className="inline-flex items-center gap-1.5 font-display text-xs uppercase tracking-[0.1em] text-fg-muted transition-colors hover:text-fg"
+          className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.1em] text-fg-muted transition-colors hover:text-accent-text"
         >
           <ArrowLeftIcon size={13} weight="bold" />
           All projects
@@ -54,10 +54,10 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
       <div className="mt-8 grid grid-cols-1 gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
         <div>
           <Reveal>
-            <p className="font-display text-[11px] uppercase tracking-[0.18em] text-fg-subtle">
+            <p className="data-readout font-mono text-[11px] uppercase tracking-[0.18em] text-accent">
               {String(index + 1).padStart(2, "0")} / {String(projects.length).padStart(2, "0")}
             </p>
-            <p className="mt-3 font-display text-[11px] uppercase tracking-[0.1em] text-fg-subtle">
+            <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.1em] text-fg-subtle">
               {project.context} · {project.period}
             </p>
             <h1 className="display-tight text-balance mt-2 font-display text-3xl font-semibold uppercase text-fg md:text-5xl">
@@ -72,7 +72,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
             {project.tags.map((tag) => (
               <span
                 key={tag}
-                className="border border-border px-2.5 py-1 font-display text-[10.5px] uppercase tracking-[0.05em] text-fg-muted"
+                className="border border-border px-2.5 py-1 font-mono text-[10.5px] uppercase tracking-[0.05em] text-fg-muted"
               >
                 {tag}
               </span>
@@ -80,13 +80,13 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
           </Reveal>
 
           <Reveal delay={0.15} className="mt-10 border-t border-border-strong pt-8">
-            <p className="font-display text-[11px] uppercase tracking-[0.18em] text-fg-subtle">
-              Scope of work
+            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-accent">
+              {"// Scope of work"}
             </p>
             <ul className="mt-4 space-y-4">
               {project.bullets.map((bullet) => (
                 <li key={bullet} className="flex gap-3 text-sm leading-relaxed text-fg-muted md:text-base">
-                  <span className="mt-[7px] h-1 w-1 shrink-0 bg-fg" aria-hidden />
+                  <span className="mt-[7px] h-1 w-1 shrink-0 bg-accent" aria-hidden />
                   {bullet}
                 </li>
               ))}
@@ -95,15 +95,15 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
 
           {project.skills.length > 0 && (
             <Reveal delay={0.2} className="mt-10 border-t border-border-strong pt-8">
-              <p className="font-display text-[11px] uppercase tracking-[0.18em] text-fg-subtle">
-                Skills applied
+              <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-accent">
+                {"// Skills applied"}
               </p>
               <div className="mt-4 flex flex-wrap gap-2">
                 {project.skills.map((skill) => (
                   <Link
                     key={skill}
                     href={`/skills?skill=${encodeURIComponent(skill)}`}
-                    className="inline-flex items-center gap-1.5 border border-border-strong bg-bg-elevated px-3 py-1.5 font-display text-[11px] uppercase tracking-[0.05em] text-fg transition-colors hover:bg-fg hover:text-bg"
+                    className="clip-chamfer inline-flex items-center gap-1.5 border border-accent/50 bg-bg-elevated px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.05em] text-fg transition-colors hover:bg-accent hover:text-on-accent"
                   >
                     {skill}
                     <ArrowUpRightIcon size={11} weight="bold" />
@@ -123,9 +123,9 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
         <RevealItem>
           <Link
             href={`/projects/${previous.slug}`}
-            className="group flex h-full flex-col justify-between border border-border bg-bg-elevated p-6 transition-colors hover:border-fg"
+            className="group flex h-full flex-col justify-between border border-border bg-bg-elevated p-6 transition-colors hover:border-accent"
           >
-            <span className="inline-flex items-center gap-1.5 font-display text-[10.5px] uppercase tracking-[0.1em] text-fg-subtle">
+            <span className="inline-flex items-center gap-1.5 font-mono text-[10.5px] uppercase tracking-[0.1em] text-fg-subtle">
               <ArrowLeftIcon size={12} weight="bold" />
               Previous
             </span>
@@ -137,9 +137,9 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
         <RevealItem>
           <Link
             href={`/projects/${next.slug}`}
-            className="group flex h-full flex-col items-end justify-between border border-border bg-bg-elevated p-6 text-right transition-colors hover:border-fg"
+            className="group flex h-full flex-col items-end justify-between border border-border bg-bg-elevated p-6 text-right transition-colors hover:border-accent"
           >
-            <span className="inline-flex items-center gap-1.5 font-display text-[10.5px] uppercase tracking-[0.1em] text-fg-subtle">
+            <span className="inline-flex items-center gap-1.5 font-mono text-[10.5px] uppercase tracking-[0.1em] text-fg-subtle">
               Next
               <ArrowRightIcon size={12} weight="bold" />
             </span>

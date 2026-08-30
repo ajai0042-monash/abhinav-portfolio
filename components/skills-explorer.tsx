@@ -57,17 +57,17 @@ export function SkillsExplorer({ covers }: { covers: Record<string, Cover> }) {
                       type="button"
                       onClick={() => toggle(skill)}
                       aria-pressed={active}
-                      className={`border px-2.5 py-1 font-display text-[10.5px] uppercase tracking-[0.04em] transition-colors ${
+                      className={`clip-chamfer border px-2.5 py-1 font-mono text-[10.5px] uppercase tracking-[0.04em] transition-colors ${
                         active
-                          ? "border-fg bg-fg text-bg"
+                          ? "border-accent bg-accent text-on-accent"
                           : count > 0
-                            ? "border-border-strong text-fg hover:bg-fg hover:text-bg"
+                            ? "border-accent/50 text-fg hover:bg-accent hover:text-on-accent"
                             : "border-border text-fg-subtle hover:border-border-strong hover:text-fg-muted"
                       }`}
                     >
                       {skill}
                       {count > 0 && (
-                        <span className={`ml-1.5 ${active ? "text-bg/70" : "text-fg-subtle"}`}>
+                        <span className={`ml-1.5 ${active ? "text-on-accent/70" : "text-fg-subtle"}`}>
                           {count}
                         </span>
                       )}
@@ -88,10 +88,10 @@ export function SkillsExplorer({ covers }: { covers: Record<string, Cover> }) {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-            className="mt-8 border border-border-strong bg-bg-elevated p-6 md:p-8"
+            className="hud-corners mt-8 border border-border-strong bg-bg-elevated p-6 md:p-8"
           >
             <div className="flex items-center justify-between gap-4">
-              <p className="font-display text-[11px] uppercase tracking-[0.18em] text-fg-subtle">
+              <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-accent">
                 Used in — {selected}
               </p>
               <button
@@ -112,7 +112,7 @@ export function SkillsExplorer({ covers }: { covers: Record<string, Cover> }) {
                     <Link
                       key={project.slug}
                       href={`/projects/${project.slug}`}
-                      className="group flex items-center gap-4 border border-border bg-bg p-3 transition-colors hover:border-fg"
+                      className="group flex items-center gap-4 border border-border bg-bg p-3 transition-colors hover:border-accent"
                     >
                       {cover && (
                         <div className="relative h-16 w-20 shrink-0 overflow-hidden border border-border bg-bg-inset">
@@ -128,7 +128,7 @@ export function SkillsExplorer({ covers }: { covers: Record<string, Cover> }) {
                         <p className="truncate font-display text-sm font-semibold uppercase tracking-tight text-fg">
                           {project.title}
                         </p>
-                        <span className="mt-1 inline-flex items-center gap-1 font-display text-[10px] uppercase tracking-[0.08em] text-fg-muted">
+                        <span className="mt-1 inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-[0.08em] text-accent-text">
                           View case study
                           <ArrowUpRightIcon
                             size={10}

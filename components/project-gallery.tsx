@@ -32,7 +32,7 @@ export function ProjectGallery({ images }: { images: ProjectImage[] }) {
   }
 
   return (
-    <div className="min-w-0 border border-border bg-bg-inset">
+    <div className="hud-corners min-w-0 border border-border bg-bg-inset">
       <div className="group/hero relative h-72 w-full overflow-hidden border-b border-border bg-bg-inset sm:h-96 md:h-[28rem]">
         <button
           type="button"
@@ -70,13 +70,13 @@ export function ProjectGallery({ images }: { images: ProjectImage[] }) {
             >
               <CaretRightIcon size={16} weight="bold" />
             </button>
-            <span className="absolute right-3 top-3 bg-fg px-2 py-1 font-display text-[10.5px] uppercase tracking-[0.08em] text-bg">
+            <span className="data-readout absolute right-3 top-3 bg-accent px-2 py-1 font-mono text-[10.5px] uppercase tracking-[0.08em] text-on-accent">
               {String(current + 1).padStart(2, "0")} / {String(images.length).padStart(2, "0")}
             </span>
           </>
         )}
 
-        <span className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-2 bg-fg px-3 py-1.5 font-display text-[10.5px] uppercase tracking-[0.1em] text-bg">
+        <span className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-2 bg-terminal-bg/85 px-3 py-1.5 font-mono text-[10.5px] uppercase tracking-[0.1em] text-terminal-fg">
           {active.caption}
           <MagnifyingGlassPlusIcon size={13} weight="bold" className="shrink-0" />
         </span>
@@ -95,7 +95,7 @@ export function ProjectGallery({ images }: { images: ProjectImage[] }) {
               aria-label={`Show ${image.caption}`}
               aria-current={i === current}
               className={`group/thumb relative h-24 shrink-0 overflow-hidden bg-bg-elevated transition-opacity md:h-28 ${
-                i === current ? "opacity-100 ring-2 ring-inset ring-fg" : "opacity-60 hover:opacity-100"
+                i === current ? "opacity-100 ring-2 ring-inset ring-accent" : "opacity-60 hover:opacity-100"
               }`}
               style={{ aspectRatio: `${image.width} / ${image.height}` }}
             >

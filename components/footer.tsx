@@ -37,13 +37,13 @@ export function Footer() {
           type="button"
           onClick={() => window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" })}
           aria-label="Back to top"
-          className="btn-ghost inline-flex h-10 w-10 items-center justify-center self-start text-fg-muted transition-colors hover:text-fg md:self-auto"
+          className="btn-ghost inline-flex h-10 w-10 items-center justify-center self-start text-accent-text transition-colors md:self-auto"
         >
           <ArrowUpIcon size={16} />
         </button>
       </div>
       <div className="border-t border-border px-6 py-5">
-        <p className="mx-auto max-w-6xl font-display text-[10.5px] uppercase tracking-[0.06em] text-fg-subtle">
+        <p className="mx-auto max-w-6xl font-mono text-[10.5px] uppercase tracking-[0.06em] text-fg-subtle">
           © {new Date().getFullYear()} {profile.name} — Built with Next.js and Motion
         </p>
       </div>

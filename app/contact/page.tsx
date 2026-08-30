@@ -33,7 +33,7 @@ const channels = [
 export default function ContactPage() {
   return (
     <div className="mx-auto max-w-6xl px-6 py-16 md:py-24">
-      <div className="border border-border-strong bg-bg-elevated p-8 md:p-14">
+      <div className="hud-corners border border-border-strong bg-bg-elevated p-8 md:p-14">
         <PageHeader eyebrow="Get in touch" title="Let's talk">
           Open to internships and graduate mechanical engineering roles. The fastest way to
           reach me is email.
@@ -51,11 +51,11 @@ export default function ContactPage() {
                 className="flex flex-col gap-4 bg-bg-elevated p-5 transition-colors hover:bg-bg-inset"
                 strength={0.15}
               >
-                <span className="flex h-9 w-9 items-center justify-center border border-border-strong text-fg">
+                <span className="clip-chamfer flex h-9 w-9 items-center justify-center border border-accent text-accent-text">
                   <Icon size={17} weight="bold" />
                 </span>
                 <span>
-                  <span className="block font-display text-[10.5px] uppercase tracking-[0.08em] text-fg-subtle">
+                  <span className="block font-mono text-[10.5px] uppercase tracking-[0.08em] text-fg-subtle">
                     {channel.label}
                   </span>
                   <span className="mt-1 block break-words text-sm font-medium text-fg">

@@ -15,7 +15,8 @@ export default function OpengraphImage() {
           flexDirection: "column",
           justifyContent: "center",
           padding: "80px",
-          backgroundColor: "#0a0a0a",
+          backgroundColor: "#080c14",
+          border: "2px solid rgba(0,180,255,0.35)",
         }}
       >
         <div
@@ -24,9 +25,9 @@ export default function OpengraphImage() {
             alignItems: "center",
             gap: "12px",
             fontSize: 24,
-            color: "rgba(255,255,255,0.7)",
+            color: "#00b4ff",
             fontFamily: "sans-serif",
-            letterSpacing: "1px",
+            letterSpacing: "2px",
             textTransform: "uppercase",
           }}
         >
@@ -37,7 +38,7 @@ export default function OpengraphImage() {
             display: "flex",
             fontSize: 92,
             fontWeight: 700,
-            color: "#ffffff",
+            color: "#e8f1fa",
             marginTop: 28,
             letterSpacing: "0.01em",
             textTransform: "uppercase",
@@ -51,7 +52,7 @@ export default function OpengraphImage() {
           style={{
             display: "flex",
             fontSize: 30,
-            color: "rgba(255,255,255,0.7)",
+            color: "rgba(232,241,250,0.7)",
             marginTop: 20,
             fontFamily: "sans-serif",
             textTransform: "uppercase",
